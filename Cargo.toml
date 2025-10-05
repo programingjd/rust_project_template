@@ -1,0 +1,53 @@
+[package]
+name = "template"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "template"
+path = "src/main.rs"
+
+[dependencies.clap]
+version = "4.5"
+default-features = false
+features = ["std", "help", "usage", "string"]
+
+[dependencies.heck]
+version = "0.5"
+default-features = false
+features = []
+
+[dependencies.strum]
+version = "0.27"
+default-features = false
+features = ["std", "derive"]
+
+[dependencies.tokio]
+version = "1.47"
+default-features = false
+features = ["rt", "rt-multi-thread", "time", "net"]
+
+[dependencies.btparse]
+version = "0.2"
+default-features = false
+features = []
+
+[dependencies.tracing]
+version = "0.1"
+default-features = false
+features = ["std", "async-await"]
+
+[dependencies.tracing-subscriber]
+version = "0.3"
+default-features = false
+features = ["std", "env-filter", "ansi"]
+
+[dev-dependencies.test-tracing]
+path = "test-tracing"
+
+[workspace]
+members = ["test-tracing"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
